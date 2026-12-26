@@ -1,16 +1,23 @@
 <!DOCTYPE html>
+<!-- File: index.html | Author: Jimmy | Version: 5.0.1
+     Depends: css/style.css, js/theme.js, js/script.js
+     History: 5.0.0 (2026-12-26) Tema Jepang 3 waktu
+              5.0.1 (2026-12-26) Ganti slogan -->
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZERO SIX SKY LOUNGE</title>
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/theme.js?v=5"></script>
 </head>
 <body>
-  <div class="bg-stars"></div>
+  <div class="bg-stars" aria-hidden="true"></div>
   <header class="header">
     <h1>ZERO SIX SKY LOUNGE</h1>
-    <p>Explore The Universe</p>
+    <p id="greeting"></p>
+    <p>Explore Sakura Blossom</p>
   </header>
   <section class="card">
     <h2>Reservasi</h2>
@@ -49,9 +56,7 @@
       <small>Total</small>
       <h3>Rp <span id="total">0</span></h3>
     </div>
-    <button onclick="sendWA()">
-      Kirim WhatsApp
-    </button>
+    <button onclick="sendWA()">Kirim WhatsApp</button>
   </div>
   <script src="js/script.js?v=4"></script>
 </body>
