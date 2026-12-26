@@ -1,305 +1,109 @@
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+/* ==========================================================
+   File    : css/style.css
+   Project : Zero Six Sky Lounge - Reservasi & Menu
+   Author  : Jimmy
+   Version : 5.0.0
+   Depends : index.html, js/theme.js, font Shippori Mincho
+   History : 5.0.0 (2026-12-26) Tema Jepang 3 waktu
+   ========================================================== */
 
+/* === TEMA: YOZAKURA (malam, default) === */
 :root{
-
-  --red:#ff1744;
-  --blue:#2979ff;
-  --white:#ffffff;
-  --dark:#071426;
-
+  --bg-top:#171533; --bg-bottom:#3d1f3f;
+  --text:#fff5f8; --heading:#f6a9c6;
+  --accent:#f48fb1; --on-accent:#2a1030;
+  --card:rgba(255,255,255,.08); --field:rgba(255,255,255,.12);
+  --line:rgba(244,143,177,.25); --bar:rgba(23,21,51,.92);
+  --orb:#f3dca8; --orb-glow:0 0 40px #e0b973;
+  --petal:#f8a9c5;
+  --font-title:'Shippori Mincho',serif;
+  color-scheme:dark;
+}
+/* === TEMA: WASHI & TORII (pagi) === */
+:root[data-theme="pagi"]{
+  --bg-top:#fbf6ee; --bg-bottom:#f1e6d6;
+  --text:#2b2525; --heading:#9e2a35;
+  --accent:#b8333f; --on-accent:#fff;
+  --card:rgba(255,255,255,.7); --field:#fff;
+  --line:rgba(184,51,63,.22); --bar:rgba(255,250,242,.95);
+  --orb:#b8333f; --orb-glow:none;
+  --petal:#e99aad;
+  color-scheme:light;
+}
+/* === TEMA: SAKURA SIANG === */
+:root[data-theme="siang"]{
+  --bg-top:#fff5f7; --bg-bottom:#ffdbe6;
+  --text:#4a2c35; --heading:#a8325a;
+  --accent:#b83c65; --on-accent:#fff;
+  --card:rgba(255,255,255,.65); --field:#fff;
+  --line:rgba(194,69,107,.22); --bar:rgba(255,240,244,.95);
+  --orb:#ffd1dc; --orb-glow:0 0 40px #ff9db8;
+  --petal:#f28cab;
+  color-scheme:light;
 }
 
+/* === DASAR === */
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-
-  font-family:Arial,sans-serif;
-  color:var(--white);
-
-  background:
-    linear-gradient(
-      135deg,
-      #020611,
-      #08162f,
-      #0b2247
-    );
-
-  min-height:100vh;
-  padding:20px 20px 120px;
-
+  font-family:Arial,sans-serif;color:var(--text);
+  background:linear-gradient(160deg,var(--bg-top),var(--bg-bottom)) fixed;
+  min-height:100vh;padding:20px 20px 120px;
 }
+.bg-stars{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
 
-.bg-stars{
-
-  position:fixed;
-  inset:0;
-  background:
-  radial-gradient(
-    circle at 20% 20%,
-    rgba(255,255,255,.2),
-    transparent 2%
-  );
-  pointer-events:none;
-
+/* === HEADER === */
+.header{text-align:center;margin-bottom:20px}
+.header::before{
+  content:"";display:block;width:56px;height:56px;margin:0 auto 12px;
+  border-radius:50%;background:var(--orb);box-shadow:var(--orb-glow);
 }
+.header h1,.card h2,.acc,.floating-cart h3{font-family:var(--font-title)}
+.header h1{color:var(--heading)}
+.header p{margin-top:8px;opacity:.85}
 
-.header{
-
-  text-align:center;
-  margin-bottom:20px;
-
+/* === KARTU & INPUT === */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+.card h2{margin-bottom:15px;color:var(--heading)}
+.grid-2{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+input,select,textarea{
+  width:100%;padding:12px;margin-top:10px;border:1px solid var(--line);
+  border-radius:12px;background:var(--field);color:var(--text);font-size:16px;
 }
-
-.header h1{
-
-  color:white;
-  text-shadow:
-    0 0 10px var(--blue),
-    0 0 20px var(--red);
-
-}
-
-.header p{
-
-  margin-top:8px;
-  opacity:.8;
-
-}
-
-.card{
-
-  background:
-    rgba(255,255,255,.08);
-
-  backdrop-filter:blur(12px);
-
-  border:
-    1px solid rgba(255,255,255,.15);
-
-  border-radius:18px;
-
-  padding:18px;
-  margin-bottom:18px;
-
-}
-
-.card h2{
-
-  margin-bottom:15px;
-  color:#7fb3ff;
-
-}
-
-.grid-2{
-
-  display:grid;
-  gap:10px;
-  grid-template-columns:1fr 1fr;
-
-}
-
-input,
-select,
-textarea{
-
-  width:100%;
-  padding:12px;
-  border:none;
-  border-radius:12px;
-  margin-top:10px;
-
-  background:
-    rgba(255,255,255,.12);
-
-  color:white;
-
-}
-
-textarea{
-
-  min-height:100px;
-  resize:none;
-
-}
-
-.acc{
-
-  margin-top:10px;
-  padding:12px;
-
-  border-radius:12px;
-
-  background:
-    linear-gradient(
-      90deg,
-      var(--red),
-      var(--blue)
-    );
-
-  cursor:pointer;
-  font-weight:bold;
-
-}
-
-.panel{
-
-  display:none;
-  margin-top:10px;
-
-}
-
-.menu-item{
-
-  border-bottom:
-    1px solid rgba(255,255,255,.1);
-
-  padding:15px 0;
-
-}
-
-.menu-top{
-
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-
-}
-
-.qty{
-
-  display:flex;
-  align-items:center;
-  gap:10px;
-
-}
-
-button{
-
-  border:none;
-  border-radius:10px;
-  cursor:pointer;
-
-  padding:8px 12px;
-
-  background:
-    linear-gradient(
-      45deg,
-      var(--red),
-      var(--blue)
-    );
-
-  color:white;
-  font-weight:bold;
-
-}
-
-.variant-rows{
-
-  margin-top:10px;
-
-}
-
-.variant-group-title{
-
-  margin-top:12px;
-  margin-bottom:4px;
-
-  font-weight:bold;
-  color:#7fb3ff;
-
-  font-size:14px;
-
-}
-
-.variant-group-title:first-child{
-
-  margin-top:0;
-
-}
-
-.variant-row{
-
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-
-  padding:10px 0;
-
-  border-bottom:
-    1px solid rgba(255,255,255,.08);
-
-}
-
-.variant-row:last-child{
-
-  border-bottom:none;
-
-}
-
-.cart-line{
-
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-
-  padding:12px 0;
-
-  border-bottom:
-    1px solid rgba(255,255,255,.1);
-
-}
-
-.cart-line:last-child{
-
-  border-bottom:none;
-
-}
-
-.cart-line button{
-
-  background:
-    rgba(255,255,255,.15);
-
-  font-weight:normal;
-  white-space:nowrap;
-
-}
-
+select option{background:var(--bg-bottom);color:var(--text)}
+::placeholder{color:var(--text);opacity:.6}
+textarea{min-height:100px;resize:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* === MENU === */
+.acc{margin-top:10px;padding:14px;border-radius:12px;background:var(--accent);color:var(--on-accent);cursor:pointer;font-weight:700}
+.acc::before{content:"❀ "}
+.panel{display:none;margin-top:10px}
+.menu-item{border-bottom:1px solid var(--line);padding:15px 0}
+.menu-top,.variant-row,.cart-line{display:flex;justify-content:space-between;gap:10px}
+.variant-row,.cart-line{align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.variant-row:last-child,.cart-line:last-child{border-bottom:none}
+.variant-rows{margin-top:10px}
+.variant-group-title{margin:12px 0 4px;font-weight:700;font-size:14px;color:var(--heading)}
+.variant-group-title:first-child{margin-top:0}
+.qty{display:flex;align-items:center;gap:10px}
+
+/* === TOMBOL & KERANJANG === */
+button{border:none;border-radius:10px;cursor:pointer;padding:8px 12px;background:var(--accent);color:var(--on-accent);font-weight:700}
+.cart-line button{background:var(--field);color:var(--text);border:1px solid var(--line);font-weight:400;white-space:nowrap}
 .floating-cart{
-
-  position:fixed;
-
-  left:15px;
-  right:15px;
-  bottom:15px;
-
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-
-  background:
-    rgba(0,0,0,.75);
-
-  backdrop-filter:blur(10px);
-
-  padding:15px;
-  border-radius:20px;
-
-  border:
-    1px solid rgba(255,255,255,.15);
-
+  position:fixed;left:15px;right:15px;bottom:15px;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--bar);padding:15px;border-radius:20px;border:1px solid var(--line);
 }
 
-@media(max-width:768px){
-
-  .grid-2{
-
-    grid-template-columns:1fr;
-
-  }
-
+/* === KELOPAK SAKURA === */
+.petal{
+  position:absolute;top:-20px;width:12px;height:10px;opacity:.7;
+  background:var(--petal);border-radius:100% 0 100% 0;
+  animation:fall linear infinite;
 }
+@keyframes fall{to{transform:translate(60px,105vh) rotate(360deg)}}
+
+/* === RESPONSIVE & AKSESIBILITAS === */
+@media(max-width:768px){.grid-2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
